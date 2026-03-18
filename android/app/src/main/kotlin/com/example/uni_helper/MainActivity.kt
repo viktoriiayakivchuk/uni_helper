@@ -12,11 +12,9 @@ class MainActivity: FlutterActivity() {
         
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler {
             call, result ->
-            if (call.method == "updateWidget") {
-                // Поки що просто відповідаємо успіхом, щоб Flutter не видавав помилку
-                result.success(null)
-            } else {
-                result.notImplemented()
+            when (call.method) {
+                "updateWidget", "clearWidget" -> result.success(null)
+                else -> result.notImplemented()
             }
         }
     }
